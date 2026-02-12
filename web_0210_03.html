@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>行列綜合練習</title>
+    <link rel="stylesheet" href="CSS/bootstrap.min.css">
+    <link rel="stylesheet" href="CSS/mycss.css">
+    <style>
+        .img_box {
+            background-color: rgba(137, 43, 226, 0.384);
+            height: 150px;
+            background-image: url(images/_DSC4645.jpg);
+            /* 圖片處理 */
+            background-position: center center;
+            background-size: cover;
+
+        }
+
+        .box01 {
+            height: 100px;
+            margin-top: 10px;
+            background-color: rgb(41, 137, 182);
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 100px;
+        }
+
+        .card {
+            margin-top: 15px;
+        }
+
+        .roller {
+            position: relative;
+            overflow: hidden;
+            /* 重點：遮罩層不會跑出卡片外 */
+        }
+
+        /* 遮罩層：鋪滿卡片 */
+        .roller .roller_box {
+            position: absolute;
+            inset: 0;
+            /* = top/right/bottom/left:0 */
+            z-index: 2;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            /* 初始狀態：往下藏起來 + 透明 */
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity .25s ease, transform .25s ease;
+
+            /* 你的漸層，修正 45deg */
+            background: linear-gradient(45deg, #ddedf19a, #ffffff6c);
+
+            /* 玻璃感（可留可拿掉） */
+            backdrop-filter: blur(2px);
+        }
+
+        /* hover：遮罩浮出來 */
+        .roller:hover .roller_box {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 讓圖片在 hover 時微放大（加一點質感） */
+        .roller img {
+            display: block;
+            width: 100%;
+            transition: transform .35s ease;
+        }
+
+        .roller:hover img {
+            transform: scale(1.04);
+        }
+
+        /* 按鈕再做一點動作 */
+        .roller .roller_box .btn {
+            transform: translateY(6px);
+            transition: transform .25s ease, filter .25s ease;
+        }
+
+        .roller:hover .roller_box .btn {
+            transform: translateY(0);
+            filter: brightness(1.05);
+        }
+
+
+        .roller:hover .roller_box {}
+
+        @media screen and (min-width:768px) {
+            .box01 {
+                height: 150px;
+                line-height: 150px;
+            }
+        }
+
+        @media screen and (min-width:992px) {
+            .box01 {
+                margin: 10px 30px 10px 30px;
+                height: 150px;
+                line-height: 150px;
+                border-radius: 50%;
+            }
+        }
+
+        @media screen and (min-width:1200px) {
+            .box01 {
+                margin: 10px 50px 10px 50px;
+                height: 150px;
+                line-height: 150px;
+                border-radius: 50%;
+            }
+        }
+
+        @media screen and (min-width:1400px) {
+            .box01 {
+                margin: 10px 70px 10px 70px;
+                height: 170px;
+                line-height: 170px;
+                border-radius: 50%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="row ">
+            <div class="col-12 d-none d-sm-block">
+                <div class="img_box"></div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6 col-md-3">
+                <div class="box01 text-center">選單01</div>
+            </div>
+            <div class="col-sm-6 col-md-3">
+                <div class="box01 text-center">選單02</div>
+            </div>
+            <div class="col-sm-6 col-md-3">
+                <div class="box01 text-center">選單03</div>
+            </div>
+            <div class="col-sm-6 col-md-3">
+                <div class="box01 text-center">選單04</div>
+            </div>
+        </div>
+        <!-- 第三區卡片區 -->
+        <div class="row">
+            <div class="col col-md-6 col-xl-4">
+                <div class="card roller">
+                    <div class="roller_box">
+                        <div class="btn bg-success">查看更多</div>
+                    </div>
+                    <img src="images/film003.JPG" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title text-center">第一張照片</h5>
+                        <p class="card-text">
+                            所在進一步領先，重量條例把我報名能否上網醫療一副身邊選手信箱利潤，業主特價做法最低直播主男女帶著歌詞公佈多麼完整清晰加工熱門，少女祝福電子預測手機從事沉默之類有機會目光嘗試軍事，按照必要採用大會實驗重複法律，來自第三網際浙江城市人員落實之處拒絶原創，法人。
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col col-md-6 col-xl-4">
+                <div class="card roller_ef">
+                    <div class="roller_box_ef"></div>
+                    <img src="images/film003.JPG" alt="">
+                    <div class="card-body ">
+                        
+                        <h5 class="card-title text-center">第一張照片</h5>
+                        <p class="card-text">
+                            所在進一步領先，重量條例把我報名能否上網醫療一副身邊選手信箱利潤，業主特價做法最低直播主男女帶著歌詞公佈多麼完整清晰加工熱門，少女祝福電子預測手機從事沉默之類有機會目光嘗試軍事，按照必要採用大會實驗重複法律，來自第三網際浙江城市人員落實之處拒絶原創，法人。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col col-md-6 col-xl-4">
+                <div class="card roller_btm">
+                    <div class="roller_box_btm"></div>
+                    <img src="images/film003.JPG" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title text-center">第一張照片</h5>
+                        <p class="card-text">
+                            所在進一步領先，重量條例把我報名能否上網醫療一副身邊選手信箱利潤，業主特價做法最低直播主男女帶著歌詞公佈多麼完整清晰加工熱門，少女祝福電子預測手機從事沉默之類有機會目光嘗試軍事，按照必要採用大會實驗重複法律，來自第三網際浙江城市人員落實之處拒絶原創，法人。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col col-md-6 col-xl-4">
+                <div class="card">
+                    <img src="images/film003.JPG" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title text-center">第一張照片</h5>
+                        <p class="card-text">
+                            所在進一步領先，重量條例把我報名能否上網醫療一副身邊選手信箱利潤，業主特價做法最低直播主男女帶著歌詞公佈多麼完整清晰加工熱門，少女祝福電子預測手機從事沉默之類有機會目光嘗試軍事，按照必要採用大會實驗重複法律，來自第三網際浙江城市人員落實之處拒絶原創，法人。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col col-md-6 col-xl-4">
+                <div class="card">
+                    <img src="images/film003.JPG" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title text-center">第一張照片</h5>
+                        <p class="card-text">
+                            所在進一步領先，重量條例把我報名能否上網醫療一副身邊選手信箱利潤，業主特價做法最低直播主男女帶著歌詞公佈多麼完整清晰加工熱門，少女祝福電子預測手機從事沉默之類有機會目光嘗試軍事，按照必要採用大會實驗重複法律，來自第三網際浙江城市人員落實之處拒絶原創，法人。
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col col-md-6 col-xl-4">
+                <div class="card">
+                    <img src="images/film003.JPG" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title text-center">第一張照片</h5>
+                        <p class="card-text">
+                            所在進一步領先，重量條例把我報名能否上網醫療一副身邊選手信箱利潤，業主特價做法最低直播主男女帶著歌詞公佈多麼完整清晰加工熱門，少女祝福電子預測手機從事沉默之類有機會目光嘗試軍事，按照必要採用大會實驗重複法律，來自第三網際浙江城市人員落實之處拒絶原創，法人。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

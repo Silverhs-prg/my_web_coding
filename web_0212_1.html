@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美食地圖練習</title>
+    <link rel="stylesheet" href="CSS/bootstrap.min.css">
+    <link rel="stylesheet" href="CSS/mycss.css">
+    <style>
+        .card {
+            margin-top: 10px;
+        }
+
+        .card_img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+        }
+
+
+        .text_ellipsis_3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            /* 顯示幾行 */
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="title-01 text-center">台灣農村地方美食小吃特色料理</div>
+    <div class="container">
+        <div class="row " id="myrow">
+            <div class="col-md-6 col-lg-4 col-xl-3">
+                <div class="card ">
+
+                    <div class="card_img roller_ef" style="background-image:url('images/_DSC467_temp.jpg')">
+                        <div class="roller_box_ef">
+                            <a href="" class="btn bg-info">查看更多</a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card-title text-center">餐廳名稱</div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-3">
+                                <div class="card-title text-center">台北市</div>
+                            </div>
+                            <div class="col-3">
+                                <div class="card-title text-center">芬園鄉</div>
+                            </div>
+                            <div class="col-3">
+                                <div class="card-title text-center">備用格</div>
+                            </div>
+                            <div class="col-3">
+                                <div class="card-title text-center">備用格</div>
+                            </div>
+                        </div>
+
+                        <div class="card-text">
+                            深刻回來那就消除室內只有化學管理系統任意咖啡不能下載，模組一下子好像是我讓你不再容易全市深入，轉讓人生一台已被機關依法相關搭配市場價黃金，寵物早已數碼印刷大大紀念來了故意，推坑王飲食確實將在提示兩種大學幾天企業，監管三大不懂聯合在這裡教學廣告增強彷彿，通。
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+    <img src="json/TravelFood.json" alt="">
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery-4.0.0.min.js"></script>
+    <script>
+        $(function () {
+            $.ajax({
+                type: "GET",
+                url: "json/TravelFood.json",
+                dataType: "json",
+                success: showdata,
+                error: function () {
+                    console.log("error-----json/TravelFood.json");
+                },
+            })
+        })
+        $("#myrow").empty();
+        function showdata(data) {
+            console.log(data);
+            data.forEach(function (item) {
+                // 要做資料處理防呆
+
+
+                let strHTML = `
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                <div class="card ">
+
+                    <div class="card_img roller_ef" style="background-image:url('${item.PicURL}')">
+                        <div class="roller_box_ef">
+                            <a href="" class="btn bg-info">查看更多</a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card-title text-center">${item.Name}</div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-3">
+                                <div class="card-title text-center">${item.City}</div>
+                            </div>
+                            <div class="col-3">
+                                <div class="card-title text-center">${item.Town}</div>
+                            </div>
+                            <div class="col-3">
+                                <div class="card-title text-center">${item.Tel}</div>
+                            </div>
+                            <div class="col-3">
+                                <div class="card-title text-center">Goole Map</div>
+                            </div>
+                        </div>
+
+                        <div class="card-text text_ellipsis_3">${item.FoodFeature}<div>
+                    </div>
+                </div>`;
+
+                $("#myrow").append(strHTML);
+
+            });
+
+        }
+    </script>
+</body>
+
+</html>

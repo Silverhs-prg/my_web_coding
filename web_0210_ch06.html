@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ch06.欄與列(切版)</title>
+    <link rel="stylesheet" href="CSS/bootstrap.min.css">
+    <link rel="stylesheet" href="CSS/mycss.css">
+
+    <style>
+        .box01 {
+            margin-top: 10px;
+            margin-bottom:  10px;
+            height: 100px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 500;
+            line-height: 50px;
+        }
+
+        .box02 {
+            margin-top: 10px;
+            height: 340px;
+        }
+        .box03 {
+            height: 100px;
+        }
+        .title-01{
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="title-01 text-center">CH06.Bookstrap 欄與列</div>
+    <div class="container">
+        <div class="row">
+            <div class="col-6">
+                <div class="box01 bg-success "> 總寬度為12</div>
+            </div>
+            <div class="col-6">
+                <div class="box01 bg-success">總寬度為12</div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-4">
+                <div class="box01 bg-info"></div>
+            </div>
+            <div class="col-4">
+                <div class="box01 bg-info"></div>
+            </div>
+            <div class="col-4">
+                <div class="box01 bg-info"></div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-3">
+                <div class="box01 bg-primary"></div>
+            </div>
+            <div class="col-4">
+                <div class="box01 bg-primary"></div>
+            </div>
+            <div class="col-5">
+                <div class="box01 bg-primary"></div>
+            </div>
+        </div>
+    </div>
+    <div class="title-01 text-center">2.巣状布局分割</div>
+    <div class="container">
+        <div class="row">
+            <div class="col-3">
+                <div class="box02 bg-info"></div>
+            </div>
+            <div class="col-9">
+                <div class="row">
+                    <div class="col-4">
+                        <div class="box01 bg-success"></div>
+                    </div>
+                    <div class="col-4">
+                        <div class="box01 bg-success"></div>
+                    </div>
+                    <div class="col-4">
+                        <div class="box01 bg-success"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-4">
+                        <div class="box01 bg-success"></div>
+                    </div>
+                    <div class="col-4">
+                        <div class="box01 bg-success"></div>
+                    </div>
+                    <div class="col-4">
+                        <div class="box01 bg-success"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-4">
+                        <div class="box01 bg-success"></div>
+                    </div>
+                    <div class="col-4">
+                        <div class="box01 bg-success"></div>
+                    </div>
+                    <div class="col-4">
+                        <div class="box01 bg-success"></div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+    <div class="title-01 text-center">3.RWD sm md lg xl xxl</div>
+    <div class="container">
+        <div class="row">
+            <!-- 超過大小時寬度降為一半(col-6) -->
+            <div class="col-sm-6 col-md-4 col-lg-3 col-xl-2">
+                <div class="box01 bg-success"></div>
+            </div>
+            <div class="col-sm-6 col-md-4 col-lg-3 col-xl-2">
+                <div class="box01 bg-success"></div>
+            </div>
+            <div class="col-sm-6 col-md-4 col-lg-3 col-xl-2">
+                <div class="box01 bg-success"></div>
+            </div>
+            <div class="col-sm-6 col-md-4 col-lg-3 col-xl-2">
+                <div class="box01 bg-success"></div>
+            </div>
+            <div class="col-sm-6 col-md-4 col-lg-3 col-xl-2">
+                <div class="box01 bg-success"></div>
+            </div>
+            <div class="col-sm-6 col-md-4 col-lg-3 col-xl-2">
+                <div class="box01 bg-success"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="title-01 text-center">4.offset(推格子)</div>
+    <div class="container">
+        <div class="row">
+            <div class="col-3 ">
+                <div class="box01 bg-warning"></div>
+            </div>
+            <div class="row">
+                <!-- 超過這個大小後進行offset -->
+                <div class="col-3 offset-lg-3">
+                    <div class="box01 bg-warning"></div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-3 offset-lg-6">
+                    <div class="box01 bg-warning"></div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-3 offset-lg-9">
+                    <div class="box01 bg-warning"></div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="title-01 text-center">5.gutter(格子間距)</div>
+    <div class="container">
+        <!-- 間距為1-5 也可以再加入響應大小(超過這個大小後使用這個間距)-->
+        <div class="row g-1 g-md-3 g-xl-4">
+            <div class="col-3">
+                <div class="box03 bg-success"></div>
+            </div>
+            <div class="col-3">
+                <div class="box03 bg-success"></div>
+            </div>
+            <div class="col-3">
+                <div class="box03 bg-success"></div>
+            </div>
+            <div class="col-3">
+                <div class="box03 bg-success"></div>
+            </div>
+            <div class="col-3">
+                <div class="box03 bg-success"></div>
+            </div>
+            <div class="col-3">
+                <div class="box03 bg-success"></div>
+            </div>
+            <div class="col-3">
+                <div class="box03 bg-success"></div>
+            </div>
+            <div class="col-3">
+                <div class="box03 bg-success"></div>
+            </div>
+            <div class="col-3">
+                <div class="box03 bg-success"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="title-01 text-center">6. row-cols-{中斷點}-{欄數}</div>
+    <div class="container">
+        <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-xl-5">
+            <div class="col">
+                <div class="box01 bg-info"></div>
+            </div>
+            <div class="col">
+                <div class="box01 bg-info"></div>
+            </div>
+            <div class="col">
+                <div class="box01 bg-info"></div>
+            </div>
+            <div class="col">
+                <div class="box01 bg-info"></div>
+            </div>
+            <div class="col">
+                <div class="box01 bg-info"></div>
+            </div>
+            <div class="col">
+                <div class="box01 bg-info"></div>
+            </div>
+            <div class="col">
+                <div class="box01 bg-info"></div>
+            </div>
+            <div class="col">
+                <div class="box01 bg-info"></div>
+            </div>
+            <div class="col">
+                <div class="box01 bg-info"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="title-01 text-center">7. 隱藏與顯示(d-none,d-block)</div>
+    <div class="container">
+        <div class="row">
+            <div class="col-3">
+                <div class="box01 bg-danger"></div>
+            </div>
+            <div class="col-3 d-none" >
+                <div class="box01 bg-info"></div>
+            </div>
+            <div class="col-3 d-md-block">
+
+                <div class="box01 bg-success"></div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人自傳練習</title>
+    <link rel="stylesheet" href="/CSS/mycss.css">
+    <style>
+        .section01{
+            background-color: var(--fog-bg);
+            height: 100vh;
+            position: relative;
+
+        }
+        .box01{
+            background-color: var(--fog-surface);
+            width: 100px;
+            height: 100px;
+            position: absolute;
+            top:0;
+            left: 0;
+
+        }
+        .box02{
+            background-color: var(--fog-surface);
+            width: 100px;
+            height: 100px;
+            position: absolute;
+            top:0;
+            right: 0;
+
+        }
+        .box03{
+            background-color: var(--fog-surface);
+            width: 100px;
+            height: 100px;
+            position: absolute;
+            bottom:0;
+            left: 0;
+
+        }
+        .box04{
+            background-color: var(--fog-surface);
+            width: 100px;
+            height: 100px;
+            position: absolute;
+            bottom:0;
+            right: 0;
+
+        }
+        .userImgr{
+            background-color: var(--fog-surface-2);
+            background-image: url(images/_DSC4645.jpg);
+            background-size: cover;
+            /* background-position: 230px; */
+            position:absolute;
+            top: 30px;
+            bottom: 30px;
+            left: 30px;
+            right: 30px;
+        }
+        .usertext{
+            
+            background-color: rgba(236, 234, 230, 0.7);
+            position:absolute;
+            color: #088585;
+            top: 75%;
+            left: 43%;
+            padding: 0px 10px 0px 10px;
+            border-radius: 10px;
+
+        }
+        .section02{
+            background-color: var(--nature-primary);
+            position: relative;
+            height: 400px;
+        }
+        .s2-box01{
+            /* background-color: var(--nature-accent); */
+            background-image: url(images/_DSC467_temp.jpg);
+            background-size: cover;
+
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            left: 20px;
+            top: 20px;
+            border-radius: 50%;
+        }
+        .section02 .s2-box01 a{
+            display: block;
+            color: aliceblue;
+            text-align: center;
+            line-height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="section01">
+        
+        <div class="box01"></div>
+        <div class="box02"></div>
+        <div class="box03"></div>
+        <div class="box04"></div>
+        <div class="userImgr"></div>
+        <div class="usertext">
+            <h1>京都.宇治車站</h1>
+            <hr>
+            <p>清水模加上對稱圓弧，呈現簡約之美</p>
+        </div>
+    </div>
+    <div class="section02">
+        <div class="s2-box01">
+            <a href="">看更多京都景點</a>
+
+        </div>
+    </div>
+    
+</body>
+</html>

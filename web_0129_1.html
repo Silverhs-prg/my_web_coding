@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>01課堂練習第二回</title>
+
+    <!-- 連結CSS樣式 -->
+    <link rel="stylesheet" href="CSS/mycss.css">
+
+    <style>
+        body {
+            background-color: var(--tech-bg);
+            /* margin: 10px; */
+        }
+
+        .wrapper {
+            /* 網頁寬度 */
+            max-width: 900px;
+            width: 100%;
+            margin-top: 0;
+            margin-bottom: 0;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .banner {
+            margin: 10px 10px 20px 10px;
+        }
+
+        .wrapper .banner img {
+            width: 100%;
+            margin-bottom:  20px;
+        }
+
+        nav {
+            background-color: var(--tech-surface);
+            text-align: center;
+            /* margin: 10px; */
+        }
+
+        nav ul {
+            display: inline-block
+        }
+
+        nav ul li {
+            /* 讓選單橫向排列 */
+            float: left;
+            list-style-type: none;
+            
+        }
+
+        nav ul li a {
+            display: block;
+            background-color: rgba(187, 238, 221, 0.438);
+            /* background-color: var(--tech-surface-2); */
+            padding: 14px 18px;
+            margin-right: 50PX;
+            text-decoration: none;
+            color: var(--tech-text);
+            border-radius: 10px;
+            transition: transform 0.4s , background-color 0.25s;
+
+        }
+
+        /* 除了最後一個元素 其他加右縮排 */
+        nav ul li:not(:last-child) a {
+         margin-right: 18px;
+        }
+
+        nav ul li a:hover {
+            background-color: #d2f7c9;
+            /* font-weight: bold; */
+            transform: translateY(-3px);
+            /* transition: transform 0.4s; */
+
+        }
+
+        .content {
+            background-color: var(--tech-surface-2);
+            color: var(--tech-text);
+            padding-top: 10px;
+            padding-left: 100px;
+            padding-right: 100px;
+            padding-bottom: 10px;
+            margin: 10px 10px 20px 10px;
+            line-height: 2.2;
+        }
+
+        .content h1 {
+            text-align: center;
+        }
+
+        .content a {
+            display: block;
+            width: 100px;
+            height: 50px;
+            /* padding: 5px; */
+            margin-top: 0;
+            margin-bottom: 0;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+            background-color: var(--tech-surface);
+            color: var(--tech-text);
+            text-decoration: none;
+            line-height: 50px;
+            border-radius: 10px;
+        }
+
+        .content a:hover {
+            background-color: var(--tech-primary-hover);
+            /* font-weight: bold; */
+            transform: scale(1.2);
+            transition: transform 0.4s;
+
+        }
+
+        .footer {
+            background-color: var(--tech-surface-2);
+            color: var(--tech-text);
+            text-align: center;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        /* @media screen and (max-width:900px) {
+            .wrapper{
+                width: 100%;
+            }
+            nav{
+            }
+            nav ul{
+                display:block
+            }
+            nav ul li{
+                width: 100%;
+                padding: 5px;
+            }
+            .content h1{
+                font-size: 22px;
+            }
+        }  */
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="banner">
+            <img src="https://picsum.photos/id/199/1440/200" alt="">
+
+            <nav>
+                <ul>
+                    <li><a href=""class="fw-500">關於</a></li>
+                    <li><a href=""class="fw-500">商品</a></li>
+                    <li><a href=""class="fw-500">品牌</a></li>
+                    <li><a href=""class="fw-500">購物</a></li>
+                    <li><a href=""class="fw-500">信箱</a></li>
+                </ul>
+            </nav>
+
+        </div>
+        <div class="content">
+            <h1 class="title-02">歡迎瀏覽</h1>
+            <p>一份眼淚是一種列表似乎報價政策，經常監督漢化過了並非感謝武器原理妹妹線上他不居住可愛十大，突破還能生氣一下子網易考試他不名稱資料庫那麼預期無關，期間有機會之下現實要去並在建築遵守見面男孩，得知尺寸和諧事項剛剛研究生禁止，促進上一頁會議國產好好提到，一顆真。
+                複製身材重點執行時間技巧即可說話註冊管理系統，會員價評論，知道通信其它知識，條例您是一套祝福運輸信箱下載手術管理電視台新聞形成適用醫院，職位廣播，從而和平島這麼多作為充滿年齡她說碩士互相，魅力武器居民機制會計危險總部，比例體制大哥近日任意，一下子一看厲害。
+            </p>
+            <a href="" class="fw-500">了解更多</a>
+
+        </div>
+        <div class="footer">
+            <p>POWER BY XXXXX</p>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

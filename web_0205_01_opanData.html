@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>表格練習+OpenDATA</title>
+    <link rel="stylesheet" href="CSS/bootstrap.min.css">
+    <link rel="stylesheet" href="CSS/mycss.css">
+
+    <style>
+        @media screen and (max-width: 768px) {
+
+            /* ① 手機版隱藏表頭
+           因為橫向表頭在手機上會擠爆 */
+            .table-rwd thead {
+                display: none;
+            }
+
+            /* ② 每一筆資料（tr）改成 block
+           → 從「表格的一列」變成「一張卡片」 */
+            .table-rwd tbody tr {
+                display: block;
+                border: 1px solid #5ea8ecaf;
+                margin-top: 20px;
+            }
+
+            /* ③ 每一格 td 也改成 block
+           → 取消 table-cell 橫排能力 */
+            .table-rwd tbody tr td {
+                display: block;
+                overflow: hidden;
+                /* 清除 float 用（避免父層高度塌陷） */
+            }
+
+            /* ④ 利用 ::before 顯示欄位名稱
+           content: attr(data-th)
+           → 把 HTML 的 data-th 當作標籤文字 */
+            .table-rwd tbody tr td::before {
+                display: block;
+                float: left;
+                /* 左側欄位名稱 */
+                content: attr(data-th)" : ";
+                color: var(--tech-surface-2);
+                font-size: 16px;
+                font-weight: 700;
+                text-align: right;
+                width: 30%;
+                /* 標題欄寬 */
+                padding-right: 1.5em;
+            }
+
+            /* ⑤ span 裝「實際內容」
+           與 ::before 並排 */
+            .table-rwd tbody tr td span {
+                display: block;
+                float: left;
+                width: 70%;
+                /* 內容欄寬 */
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="title-01 text-center " id="mytitle">今日選豆</div>
+    <div class="container">
+        <table class="table table-rwd">
+            <thead class="table-dark">
+                <tr>
+                    <th>店名</th>
+                    <th>地址</th>
+                    <th>市話</th>
+                    <th>行動電話</th>
+                </tr>
+
+            </thead>
+            <tbody id="t_body">
+                <tr class="table-success">
+                    <td data-th="店名"><span>XXX</span></td>
+
+                    <td data-th="地址"><span>XXX</span></td>
+                    <td data-th="市話"><span>XXX</span></td>
+                    <td data-th="行動電話"><span>XXX</span></td>
+                </tr>
+            </tbody>
+
+
+        </table>
+
+
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/jquery-4.0.0.min.js"></script>
+    <script>
+        // 主程式
+        $(function () {
+            $("#mytitle").html("高雄市客家美食小吃");
+
+            console.log("Heeeee")
+
+            // 串接opendata
+            $.ajax({
+                type: "GET",
+                url: "https://openapi.kcg.gov.tw/Api/Service/Get/34b8da1e-b81e-4ecb-ba67-b8e2b0235160",
+                dataType: "json",
+                success: showdata,
+                error: function () {
+                    console.log("連線錯誤");
+                }
+
+            });
+
+        });
+
+        // ① 先清空原本的假資料
+        $("#t_body").empty();
+
+
+
+        function showdata(res) {
+
+            // 雙層資料結構處理
+            res.data.forEach(function (item) {
+
+                // 資料防呆
+                let phone = item.行動電話?.toString() || "-----";
+
+                if (phone.startsWith("9")) {
+                    phone = "0" + phone;
+                }
+
+                let strHTML = `<tr class="table-success">
+                    <td data-th="店名"><span>${item.店名}</span></td>
+                    
+                    <td data-th="地址"><span>${item.地址}</span></td>
+                    <td data-th="市話"><span>${item.市話}</span></td>
+                    <td data-th="行動電話"><span>${phone}</span></td>
+                    
+                    </tr>`;
+                $("#t_body").append(strHTML);
+
+            });
+
+
+
+        }
+
+    </script>
+</body>
+
+</html>

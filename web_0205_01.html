@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>表格練習</title>
+    <link rel="stylesheet" href="CSS/bootstrap.min.css">
+    <link rel="stylesheet" href="CSS/mycss.css">
+
+    <style>
+        @media screen and (max-width: 768px) {
+
+            /* ① 手機版隱藏表頭
+           因為橫向表頭在手機上會擠爆 */
+            .table-rwd thead {
+                display: none;
+            }
+
+            /* ② 每一筆資料（tr）改成 block
+           → 從「表格的一列」變成「一張卡片」 */
+            .table-rwd tbody tr {
+                display: block;
+                border: 1px solid #5ea8ecaf;
+                margin-top: 20px;
+            }
+
+            /* ③ 每一格 td 也改成 block
+           → 取消 table-cell 橫排能力 */
+            .table-rwd tbody tr td {
+                display: block;
+                overflow: hidden;
+                /* 清除 float 用（避免父層高度塌陷） */
+            }
+
+            /* ④ 利用 ::before 顯示欄位名稱
+           content: attr(data-th)
+           → 把 HTML 的 data-th 當作標籤文字 */
+            .table-rwd tbody tr td::before {
+                display: block;
+                float: left;
+                /* 左側欄位名稱 */
+                content: attr(data-th)" : ";
+                color: var(--tech-surface-2);
+                font-size: 16px;
+                font-weight: 700;
+                text-align: right;
+                width: 30%;
+                /* 標題欄寬 */
+                padding-right: 1.5em;
+            }
+
+            /* ⑤ span 裝「實際內容」
+           與 ::before 並排 */
+            .table-rwd tbody tr td span {
+                display: block;
+                float: left;
+                width: 70%;
+                /* 內容欄寬 */
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="title-01 text-center ">今日選豆</div>
+    <div class="container">
+        <table class="table table-rwd">
+            <thead class="table-dark">
+                <tr>
+                    <th>編號</th>
+                    <th>照片</th>
+                    <th>咖啡豆名稱</th>
+                    <th>產地</th>
+                    <th>風味描述</th>
+                    <th>烘焙度</th>
+                </tr>
+
+            </thead>
+            <tbody>
+                <tr class="table-success">
+                    <td data-th="編號"><span>01</span></td>
+                    <td data-th="圖片"><span><img src="images/Coffee01.webp" width=100px alt=""></span></td>
+                    <td data-th="咖啡豆名稱"><span>耶加雪菲</span></td>
+                    <td data-th="產地"><span>衣索比亞</span></td>
+                    <td data-th="風味描述">
+                        <span>解釋目光經常女孩子遺憾看來鄉民們近年來請點擊，覺得意味着身後工程傳播大力究竟我看肯定預防，分別您可以他們的首頁需要去年畫面綜合隱藏我只熟悉當前放心，她說站點環保下降意見正在進來較大那是人才文化科學，依然第二次說完，互動戀愛落實好像費用，最好斑竹有權高雄失。</span>
+                    </td>
+                    <td data-th="烘焙度"><span>淺焙</span></td>
+                </tr>
+                <tr>
+                    <td data-th="編號">01</td>
+                    <td><img src="images/Coffee02.webp" width=100px alt=""></td>
+                    <td data-th="咖啡豆名稱">耶加雪菲</td>
+                    <td data-th="產地">衣索比亞</td>
+                    <td data-th="風味描述">花香、柑橘</td>
+                    <td data-th="烘焙度">淺焙</td>
+                </tr>
+                <tr class="table-info">
+                    <td data-th="編號">01</td>
+                    <td><img src="images/Coffee03.webp" width=100px alt=""></td>
+                    <td data-th="咖啡豆名稱">耶加雪菲</td>
+                    <td data-th="產地">衣索比亞</td>
+                    <td data-th="風味描述">花香、柑橘</td>
+                    <td data-th="烘焙度">淺焙</td>
+                </tr>
+                <tr>
+                    <td data-th="編號">01</td>
+                    <td><img src="images/Coffee01.webp" width=100px alt=""></td>
+                    <td data-th="咖啡豆名稱">耶加雪菲</td>
+                    <td data-th="產地">衣索比亞</td>
+                    <td data-th="風味描述">花香、柑橘</td>
+                    <td data-th="烘焙度">淺焙</td>
+                </tr>
+            </tbody>
+        </table>
+
+
+    </div>
+
+</body>
+
+</html>

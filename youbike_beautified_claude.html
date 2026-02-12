@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouBike 即時站點資訊</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #00d9ff;
+            --secondary-color: #00ff88;
+            --accent-color: #ff0080;
+            --dark-bg: #0a0e27;
+            --card-bg: #1a1f3a;
+            --text-dark: #e0e6ed;
+            --text-light: #8b92a8;
+            --glow-primary: rgba(0, 217, 255, 0.4);
+            --glow-secondary: rgba(0, 255, 136, 0.4);
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f1419 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 2rem 0;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(0, 217, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(0, 255, 136, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-section {
+            background: rgba(26, 31, 58, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 
+                        0 0 20px var(--glow-primary);
+            text-align: center;
+            border: 1px solid rgba(0, 217, 255, 0.2);
+        }
+
+        .header-section h1 {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-size: 2.5rem;
+            text-shadow: 0 0 20px var(--glow-primary);
+        }
+
+        .header-section p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .stats-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            flex: 1;
+            min-width: 200px;
+            background: rgba(26, 31, 58, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+        }
+
+        .stat-card i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card.total {
+            border: 1px solid rgba(0, 217, 255, 0.3);
+        }
+        .stat-card.total:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 30px var(--glow-primary);
+        }
+        .stat-card.total i { 
+            color: var(--primary-color);
+            filter: drop-shadow(0 0 10px var(--glow-primary));
+        }
+
+        .stat-card.available {
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+        .stat-card.available:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 30px var(--glow-secondary);
+        }
+        .stat-card.available i { 
+            color: var(--secondary-color);
+            filter: drop-shadow(0 0 10px var(--glow-secondary));
+        }
+
+        .stat-card.updated {
+            border: 1px solid rgba(255, 0, 128, 0.3);
+        }
+        .stat-card.updated:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 30px rgba(255, 0, 128, 0.4);
+        }
+        .stat-card.updated i { 
+            color: var(--accent-color);
+            filter: drop-shadow(0 0 10px rgba(255, 0, 128, 0.4));
+        }
+
+        .stat-card .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0.5rem 0;
+        }
+
+        .stat-card .stat-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .search-box {
+            background: rgba(26, 31, 58, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .search-box input {
+            border-radius: 10px;
+            border: 2px solid rgba(0, 217, 255, 0.3);
+            background: rgba(10, 14, 39, 0.6);
+            color: #ffffff;
+            padding: 0.8rem 1.2rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-light);
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem var(--glow-primary), 0 0 20px var(--glow-primary);
+            background: rgba(10, 14, 39, 0.8);
+            color: #ffffff;
+            outline: none;
+        }
+
+        .table-container {
+            background: rgba(26, 31, 58, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .custom-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .custom-table thead {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.2), rgba(0, 255, 136, 0.2));
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .custom-table thead th {
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: 1.2rem 1rem;
+            text-align: left;
+            font-size: 0.95rem;
+            border: none;
+            text-shadow: 0 0 10px var(--glow-primary);
+        }
+
+        .custom-table thead th:first-child {
+            border-radius: 10px 0 0 0;
+        }
+
+        .custom-table thead th:last-child {
+            border-radius: 0 10px 0 0;
+        }
+
+        .custom-table tbody tr {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .custom-table tbody tr:hover {
+            background: linear-gradient(90deg, rgba(0, 217, 255, 0.1), rgba(0, 255, 136, 0.1));
+            transform: scale(1.01);
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
+        }
+
+        .custom-table tbody td {
+            padding: 1.2rem 1rem;
+            color: var(--text-dark);
+            vertical-align: middle;
+        }
+
+        .station-name {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .area-badge {
+            display: inline-block;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .bike-count {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+        }
+
+        .bike-count i {
+            color: var(--secondary-color);
+        }
+
+        .update-time {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .area-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .area-header {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.15), rgba(0, 255, 136, 0.15));
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            border-radius: 10px;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .area-header:hover {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.25), rgba(0, 255, 136, 0.25));
+            box-shadow: 0 0 20px var(--glow-primary);
+            transform: translateX(5px);
+        }
+
+        .area-header-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px var(--glow-primary);
+        }
+
+        .area-header-count {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+            margin-left: 1rem;
+        }
+
+        .area-header-icon {
+            color: var(--primary-color);
+            transition: transform 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .area-header.collapsed .area-header-icon {
+            transform: rotate(-90deg);
+        }
+
+        .area-content {
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .area-content.collapsed {
+            max-height: 0;
+        }
+
+        .map-link {
+            display: inline-block;
+            margin-left: 0.5rem;
+            color: var(--secondary-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .map-link:hover {
+            color: var(--primary-color);
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 10px var(--glow-primary));
+        }
+
+        .map-link i {
+            vertical-align: middle;
+        }
+
+        .loading-spinner {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-light);
+        }
+
+        .spinner {
+            border: 4px solid rgba(0, 217, 255, 0.1);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+            box-shadow: 0 0 20px var(--glow-primary);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 1rem 0;
+            }
+
+            .header-section h1 {
+                font-size: 1.8rem;
+            }
+
+            .stats-row {
+                flex-direction: column;
+            }
+
+            .table-container {
+                padding: 1rem;
+                border-radius: 15px;
+            }
+
+            .area-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .area-header-title {
+                font-size: 1.1rem;
+            }
+
+            .area-header-count {
+                margin-left: 0;
+                font-size: 0.85rem;
+            }
+
+            .custom-table thead {
+                display: none;
+            }
+
+            .custom-table tbody,
+            .custom-table tr,
+            .custom-table td {
+                display: block;
+                width: 100%;
+            }
+
+            .custom-table tr {
+                background: rgba(26, 31, 58, 0.6);
+                margin-bottom: 1rem;
+                border-radius: 10px;
+                padding: 1rem;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+                border: 1px solid rgba(0, 217, 255, 0.2);
+            }
+
+            .custom-table tr:hover {
+                transform: none;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5), 0 0 15px var(--glow-primary);
+            }
+
+            .custom-table td {
+                display: flex;
+                justify-content: space-between;
+                padding: 0.8rem 0;
+                border: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            }
+
+            .custom-table td:last-child {
+                border-bottom: none;
+            }
+
+            .custom-table td::before {
+                content: attr(data-label);
+                font-weight: 600;
+                color: var(--primary-color);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container main-container">
+        <!-- Header Section -->
+        <div class="header-section">
+            <h1><i class="fas fa-bicycle"></i> YouBike 即時站點資訊</h1>
+            <p>台北市公共自行車即時動態查詢系統</p>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="stats-row">
+            <div class="stat-card total">
+                <i class="fas fa-map-marker-alt"></i>
+                <div class="stat-value" id="total-stations">-</div>
+                <div class="stat-label">總站點數</div>
+            </div>
+            <div class="stat-card available">
+                <i class="fas fa-bicycle"></i>
+                <div class="stat-value" id="total-bikes">-</div>
+                <div class="stat-label">可借車輛</div>
+            </div>
+            <div class="stat-card updated">
+                <i class="fas fa-clock"></i>
+                <div class="stat-value" id="last-update">-</div>
+                <div class="stat-label">最後更新</div>
+            </div>
+        </div>
+
+        <!-- Search Box -->
+        <div class="search-box">
+            <input type="text" class="form-control" id="searchInput" placeholder="🔍 搜尋站名、區域或地址...">
+        </div>
+
+        <!-- Table Container -->
+        <div class="table-container">
+            <div id="area-groups-container">
+                <div class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>載入中...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <script>
+        let allData = []; // Store all data for filtering
+
+        $(document).ready(function() {
+            const opendataUrl = "https://tcgbusfs.blob.core.windows.net/dotapp/youbike/v2/youbike_immediate.json";
+
+            $.ajax({
+                url: opendataUrl,
+                method: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    allData = data;
+                    displayDataByArea(data);
+                    updateStatistics(data);
+                },
+                error: function(jqxhr, textStatus, error) {
+                    const err = textStatus + ", " + error;
+                    console.error("Request Failed: " + err);
+                    $('#area-groups-container').html(
+                        '<div style="text-align: center; padding: 2rem; color: #e74c3c;">' +
+                        '<i class="fas fa-exclamation-triangle" style="font-size: 2rem; margin-bottom: 1rem;"></i><br>' +
+                        '資料載入失敗: ' + err + '</div>'
+                    );
+                }
+            });
+
+            // Search functionality with smart character conversion
+            $('#searchInput').on('keyup', function() {
+                const searchTerm = $(this).val().toLowerCase();
+                
+                if (searchTerm === '') {
+                    displayDataByArea(allData);
+                    return;
+                }
+                
+                const filteredData = allData.filter(function(record) {
+                    const sna = (record.sna || '').toLowerCase();
+                    const sarea = (record.sarea || '').toLowerCase();
+                    const ar = (record.ar || '').toLowerCase();
+                    
+                    return matchWithVariants(sna, searchTerm) ||
+                           matchWithVariants(sarea, searchTerm) ||
+                           matchWithVariants(ar, searchTerm);
+                });
+                displayDataByArea(filteredData);
+            });
+        });
+
+        // Match text with character variants support
+        function matchWithVariants(text, search) {
+            // Direct match
+            if (text.includes(search)) return true;
+            
+            // Convert both to check for 台/臺 variants
+            const taiVariants = ['台', '臺', '檯', '颱'];
+            
+            // Create variant patterns
+            let searchPattern = search;
+            let textPattern = text;
+            
+            taiVariants.forEach(variant => {
+                const regex = new RegExp(variant, 'g');
+                searchPattern = searchPattern.replace(regex, '[台臺檯颱]');
+                textPattern = textPattern.replace(regex, '[台臺檯颱]');
+            });
+            
+            // Try regex match
+            try {
+                const regex = new RegExp(searchPattern);
+                if (regex.test(text)) return true;
+                
+                const regex2 = new RegExp(search.replace(/台|臺|檯|颱/g, '[台臺檯颱]'));
+                if (regex2.test(text)) return true;
+            } catch (e) {
+                // Fallback to simple includes
+            }
+            
+            return false;
+        }
+
+        function displayDataByArea(data) {
+            const container = $('#area-groups-container');
+            container.empty();
+
+            if (!data || data.length === 0) {
+                container.html('<div style="text-align: center; padding: 2rem; color: var(--text-light);">無符合的資料</div>');
+                return;
+            }
+
+            // Group data by area
+            const groupedData = {};
+            data.forEach(function(record) {
+                const area = record.sarea || '未知區域';
+                if (!groupedData[area]) {
+                    groupedData[area] = [];
+                }
+                groupedData[area].push(record);
+            });
+
+            // Sort areas alphabetically
+            const sortedAreas = Object.keys(groupedData).sort();
+
+            // Create area groups
+            sortedAreas.forEach(function(area, index) {
+                const stations = groupedData[area];
+                const totalBikes = stations.reduce((sum, s) => sum + (parseInt(s.available_rent_bikes) || 0), 0);
+                
+                const areaGroup = $('<div class="area-group"></div>');
+                
+                // Area header
+                const header = $(`
+                    <div class="area-header ${index === 0 ? '' : 'collapsed'}" data-area="${area}">
+                        <div>
+                            <span class="area-header-title">${area}</span>
+                            <span class="area-header-count">${stations.length} 個站點 · ${totalBikes} 輛可借</span>
+                        </div>
+                        <i class="fas fa-chevron-down area-header-icon"></i>
+                    </div>
+                `);
+
+                // Area content with table
+                const content = $(`
+                    <div class="area-content ${index === 0 ? '' : 'collapsed'}">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>站名</th>
+                                    <th>地址</th>
+                                    <th>可借數量</th>
+                                    <th>更新時間</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                `);
+
+                const tbody = content.find('tbody');
+                stations.forEach(function(record) {
+                    const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(record.ar || record.sna)}`;
+                    const row = $(`
+                        <tr>
+                            <td data-label="站名"><span class="station-name">${record.sna || 'N/A'}</span></td>
+                            <td data-label="地址">
+                                ${record.ar || 'N/A'}
+                                <a href="${googleMapsUrl}" target="_blank" class="map-link" title="在 Google 地圖中開啟">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </a>
+                            </td>
+                            <td data-label="可借數量"><span class="bike-count"><i class="fas fa-bicycle"></i> ${record.available_rent_bikes || '0'}</span></td>
+                            <td data-label="更新時間"><span class="update-time">${formatTime(record.mday) || 'N/A'}</span></td>
+                        </tr>
+                    `);
+                    tbody.append(row);
+                });
+
+                // Toggle functionality
+                header.on('click', function() {
+                    $(this).toggleClass('collapsed');
+                    content.toggleClass('collapsed');
+                    
+                    if (!content.hasClass('collapsed')) {
+                        content.css('max-height', content[0].scrollHeight + 'px');
+                    } else {
+                        content.css('max-height', '0');
+                    }
+                });
+
+                // Set initial height
+                if (index === 0) {
+                    setTimeout(() => {
+                        content.css('max-height', content[0].scrollHeight + 'px');
+                    }, 0);
+                }
+
+                areaGroup.append(header);
+                areaGroup.append(content);
+                container.append(areaGroup);
+            });
+        }
+
+        function updateStatistics(data) {
+            const totalStations = data.length;
+            const totalBikes = data.reduce((sum, record) => sum + (parseInt(record.available_rent_bikes) || 0), 0);
+            const latestUpdate = data.length > 0 ? formatTime(data[0].mday) : '-';
+
+            $('#total-stations').text(totalStations);
+            $('#total-bikes').text(totalBikes);
+            $('#last-update').text(latestUpdate.split(' ')[1] || '-');
+        }
+
+        function formatTime(timestamp) {
+            if (!timestamp) return 'N/A';
+            const date = new Date(timestamp);
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            const hours = String(date.getHours()).padStart(2, '0');
+            const minutes = String(date.getMinutes()).padStart(2, '0');
+            return `${year}/${month}/${day} ${hours}:${minutes}`;
+        }
+    </script>
+</body>
+</html>

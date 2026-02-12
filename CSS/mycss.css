@@ -1,0 +1,270 @@
+/* google Noto字型 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&display=swap');
+
+/* google日文Zen Maru Gothic字型 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@100..900&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap');
+
+/* 使用字型 */
+body {
+  /* font-family: "Noto Sans TC", sans-serif; */
+  font-family: "Zen Maru Gothic", sans-serif;
+  /* font-weight: 500; */
+}
+
+/* =========================================================
+   風格一：柔霧暖灰（文青・閱讀感・長時間觀看不疲勞）
+   適合：部落格、文章頁、個人網站、說明型內容
+========================================================= */
+:root {
+  /* 背景 / 版面底色（暖灰柔霧） */
+  --fog-bg: #F6F5F3;
+  /* 整頁背景（暖白灰） */
+  --fog-surface: #ECEAE6;
+  /* 卡片 / 區塊底色 */
+  --fog-surface-2: #E2DED8;
+  /* 次要區塊 */
+  --fog-border: #D2CDC5;
+  /* 邊框 / 分隔線 */
+
+  /* 文字顏色（偏暖、低對比） */
+  --fog-text: #2E2C28;
+  /* 主要文字（深暖灰） */
+  --fog-text-muted: #6E6A63;
+  /* 次要文字 */
+
+  /* 主色 / 操作色（低飽和暖棕） */
+  --fog-primary: #9C8A6A;
+  /* 按鈕 / 連結 */
+  --fog-primary-hover: #85765B;
+  /* 滑過狀態 */
+
+  /* 強調色（溫柔杏色） */
+  --fog-accent: #D7BFA6;
+  /* 重點提示 */
+  --fog-highlight: #C9C0B2;
+  /* 標籤 / 輕提示 */
+}
+
+
+/* =========================================================
+   風格二：冷靜深藍（科技感・專業・偏理性）
+   適合：工具站、後台、資訊儀表板、技術內容
+========================================================= */
+/*:root{
+  /* 背景 / 版面底色（深藍灰） */
+/*--tech-bg:        #0F1720; /* 整頁背景 */
+/*--tech-surface:   #17212C; /* 卡片底色 */
+/*--tech-surface-2: #1E2B38; /* 次要區塊 */
+/*--tech-border:    #2A3A48; /* 邊框 */
+
+/* 文字顏色（高可讀、冷色系） */
+/*--tech-text:       #E6EDF3; /* 主要文字 */
+/*--tech-text-muted: #9FB0BF; /* 次要文字 */
+
+/* 主色 / 操作色（理性藍） */
+/* --tech-primary:       #4FA3D1; /* 按鈕 / 連結 */
+/* --tech-primary-hover: #3B89B3; /* 滑過狀態 */
+
+/* 強調色（科技青） */
+/*--tech-accent:    #3DD6C6; /* 狀態提示 / 成功 */
+/* --tech-highlight: #6FAFD6; /* 標籤 / 標記 */
+/*}*/
+
+這是第二個AI建議:root {
+  --tech-bg: #0b1020;
+  --tech-surface: #121a33;
+  --tech-surface-2: #182244;
+  --tech-text: #e9eefc;
+  --tech-primary-hover: #2d3d76;
+}
+
+
+/* =========================================================
+   風格三：柔和自然（生活感・療癒・偏自然）
+   適合：生活風格、音樂、創作、身心靈、作品集
+========================================================= */
+:root {
+  /* 背景 / 版面底色（自然淺米綠） */
+  --nature-bg: #F4F7F3;
+  /* 整頁背景 */
+  --nature-surface: #E8EFE8;
+  /* 卡片底色 */
+  --nature-surface-2: #DCE7DD;
+  /* 次要區塊 */
+  --nature-border: #C7D6C9;
+  /* 邊框 */
+
+  /* 文字顏色（溫和自然） */
+  --nature-text: #2A3A32;
+  /* 主要文字（深墨綠） */
+  --nature-text-muted: #5E6F66;
+  /* 次要文字 */
+
+  /* 主色 / 操作色（自然綠） */
+  --nature-primary: #7FAF9A;
+  /* 按鈕 / 連結 */
+  --nature-primary-hover: #6A9A85;
+  /* 滑過狀態 */
+
+  /* 強調色（淡土橘） */
+  --nature-accent: #E3B587;
+  /* 重點提示 */
+  --nature-highlight: #A9C2B2;
+  /* 標籤 / 提示 */
+}
+
+/* 文字相關 */
+.fw-100 {
+  font-weight: 100;
+}
+
+.fw-200 {
+  font-weight: 200;
+}
+
+.fw-300 {
+  font-weight: 300;
+}
+
+.fw-400 {
+  font-weight: 400;
+}
+
+.fw-500 {
+  font-weight: 500;
+}
+
+.fw-600 {
+  font-weight: 600;
+}
+
+.fw-700 {
+  font-weight: 700;
+}
+
+.fw-800 {
+  font-weight: 800;
+}
+
+.fw-900 {
+  font-weight: 900;
+}
+
+.title-01 {
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--nature-primary-hover);
+
+
+
+  /* 柔和質感陰影 */
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.12),
+    0 6px 12px rgba(0, 0, 0, 0.08);
+
+}
+
+.title-02 {
+  font-size: 36px;
+  font-weight: 500;
+  color: var(--nature-accent);
+
+}
+
+/* AI生成強烈陰影建議 */
+.title-03 {
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--nature-primary-hover);
+
+  /* 強烈立體陰影 */
+  text-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.35),
+    0 6px 10px rgba(0, 0, 0, 0.45),
+    0 12px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* roller效果 */
+.roller_ef {
+  position: relative;
+  overflow: hidden;
+  /* 重點：遮罩層不會跑出卡片外 */
+}
+
+.roller_ef .roller_box_ef {
+  position: absolute;
+  inset: 0;
+  /* = top/right/bottom/left:0 */
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* 初始狀態：往下藏起來 + 透明 */
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .25s ease, transform .25s ease;
+
+  /* 你的漸層，修正 45deg */
+  background: linear-gradient(45deg, #ddedf19a, #ffffff6c);
+
+  /* 玻璃感（可留可拿掉） */
+  backdrop-filter: blur(2px);
+}
+
+/* hover：遮罩浮出來 */
+.roller_ef:hover .roller_box_ef {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================
+   窗簾式 roller（由下往上）
+   ========================= */
+
+.roller_btn{
+  position: relative;
+  overflow: hidden;
+}
+
+.roller_btn img{
+  width: 100%;
+  display: block;
+}
+
+/* 遮罩層 */
+.roller_box_btm{
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* 視覺樣式 */
+  background: linear-gradient(45deg,#ddedf1cc,#ffffff6c);
+  backdrop-filter: blur(3px);
+
+  /* 窗簾效果關鍵 */
+  transform: translateY(100%);
+  transition: transform .4s cubic-bezier(.25,.8,.25,1);
+}
+
+/* hover 時從下往上滑入 */
+.roller_btm:hover .roller_box_btm{
+  transform: translateY(0);
+}
+
+/* 按鈕小動畫 */
+.roller_box_btm .btm{
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all .3s ease .15s;
+}
+
+.roller_btm:hover .roller_box_btm .btm{
+  opacity: 1;
+  transform: translateY(0);
+}
