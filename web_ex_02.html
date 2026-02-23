@@ -79,7 +79,7 @@
         $(function () {
             $.ajax({
                 type: "GET",
-                url: "json/TravelFood.json",
+                url: "https://data.moa.gov.tw/Service/OpenData/ODwsv/ODwsvTravelFood.aspx?IsTransData=1&UnitId=193",
                 dataType: "json",
                 success: showdata,
                 error: function () {
@@ -100,7 +100,7 @@
 
                     <div class="card_img roller_ef" style="background-image:url('${item.PicURL}')">
                         <div class="roller_box_ef">
-                            <a href="" class="btn bg-info">查看更多</a>
+                            <a href="${item.Url}" class="btn bg-info">查看更多</a>
                         </div>
                     </div>
                     <div class="card-body">

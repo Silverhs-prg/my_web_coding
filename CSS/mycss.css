@@ -6,8 +6,9 @@
 
 /* 使用字型 */
 body {
-  /* font-family: "Noto Sans TC", sans-serif; */
-  font-family: "Zen Maru Gothic", sans-serif;
+  font-family: "Noto Sans TC", sans-serif;
+  /* 日文字型 */
+  /* font-family: "Zen Maru Gothic", sans-serif; */
   /* font-weight: 500; */
 }
 
@@ -151,7 +152,7 @@ body {
 }
 
 .title-01 {
-  font-size: 48px;
+  font-size: 36px;
   font-weight: 900;
   color: var(--nature-primary-hover);
 

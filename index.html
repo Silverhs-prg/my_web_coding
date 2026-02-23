@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silverhs's Page</title>
+    <link rel="stylesheet" href="CSS/bootstrap.min.css">
+    <link rel="stylesheet" href="CSS/mycss.css">
+
+    <Style>
+        .banner {
+            position: relative;
+
+        }
+
+        .ban_img_box {
+            width: 100%;
+            height: 300px;
+            margin-top: 10px;
+
+        }
+
+        .ban_img_box img {
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .ban_content {
+            font-size: 28px;
+            color: rgb(143, 145, 146);
+            position: absolute;
+            top: 7%;
+            left: 5%;
+        }
+
+        .ban_content_btm {
+            font-size: 14px;
+            color: rgba(67, 68, 68, 0.719);
+            position: absolute;
+            bottom: 8%;
+            right: 5%;
+        }
+
+        .card {
+            margin-top: 10px;
+        }
+
+        .card img {
+            height: 200px;
+            width: 100%;
+            padding: 20px;
+            object-fit: cover;
+            /* 關鍵：裁切 */
+            object-position: center;
+            /* 保留中央 */
+            display: block;
+        }
+
+        .roller_btn_style {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            color: #333;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            transition: .2s ease;
+            text-decoration: none;
+        }
+
+        .roller_btn_style:hover {
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        @media screen and (min-width:768px) {
+            .card img {
+                height: 300px;
+                width: 100%;
+            }
+        }
+    </Style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- 上方列 -->
+        <div class="banner">
+
+            <div class="ban_img_box">
+                <img src="images/film001.JPG" alt="">
+            </div>
+            <div class="ban_content">
+                Silverhs 的網頁作品
+            </div>
+            <div class="ban_content_btm">
+                2025.11 攝於北海道洞爺湖
+            </div>
+
+
+        </div>
+
+        <!-- 第二區域 -->
+        <div class="row">
+            <div class="col col-md-6 col-xl-4">
+                <div class="card ">
+                    <div class="roller_ef">
+                        <img src="images/web_ex_01.png" alt="">
+                        <div class="roller_box_ef">
+                            <a href="/web_ex_01.html" class="roller_btn_style" target="_blank" rel="noopener noreferrer">前往</a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title text-center">網頁練習01</h5>
+                        <p class="card-text">
+                            練習內容:Banner、Content、Footer的切版，導覽列nav和連結按鈕以及hover動作的練習。最後使用生成式AI美化外觀及效果。
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+            <div class="col col-md-6 col-xl-4">
+                <div class="card ">
+                    <div class="roller_ef">
+                        <img src="images/web_ex_02.png" alt="" >
+                        <div class="roller_box_ef">
+                            <a href="/web_ex_02.html" class="roller_btn_style" target="_blank" rel="noopener noreferrer">前往</a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title text-center">網頁練習02</h5>
+                        <p class="card-text">
+                            練習內容:Banner、Content、Footer的切版，導覽列nav和連結按鈕以及hover動作的練習。最後使用生成式AI美化外觀及效果。
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+
+
+
+
+
+
+            <!-- 第三區域 -->
+            <div class="row">
+
+            </div>
+        </div>
+</body>
+
+</html>
